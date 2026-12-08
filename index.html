@@ -1146,6 +1146,14 @@ function plantillaManejoLigUnitario(prefix, lig){
           </div>
         </div>
         ${fijacionHtml}
+        <div class="field" style="margin-top:8px;">
+          <label>¿Internal brace?</label>
+          <select id="${prefix}_lig_${lig}_ibrace">
+            <option value="">Seleccionar</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </div>
         ${alatHtml}
         ${tecnicaHtml}
         ${epmExtraHtml}
@@ -1190,6 +1198,7 @@ function leerManejoLigUnitario(prefix, lig){
     tamano: get(prefix+'_lig_'+lig+'_tamano').trim(),
     fijacionFemoral: get(prefix+'_lig_'+lig+'_fij_femoral'),
     fijacionTibial: get(prefix+'_lig_'+lig+'_fij_tibial'),
+    internalBrace: get(prefix+'_lig_'+lig+'_ibrace'),
     tecnica: get(prefix+'_lig_'+lig+'_tecnica'),
     epmTecnica: get(prefix+'_lig_'+lig+'_epm_tecnica'),
     epmLcmAncla: get(prefix+'_lig_'+lig+'_epm_lcm_ancla'),
@@ -1208,6 +1217,7 @@ function cargarManejoLigUnitario(prefix, lig, data){
   set(prefix+'_lig_'+lig+'_tamano', d.tamano);
   set(prefix+'_lig_'+lig+'_fij_femoral', d.fijacionFemoral);
   set(prefix+'_lig_'+lig+'_fij_tibial', d.fijacionTibial);
+  set(prefix+'_lig_'+lig+'_ibrace', d.internalBrace);
   set(prefix+'_lig_'+lig+'_tecnica', d.tecnica);
   set(prefix+'_lig_'+lig+'_epm_tecnica', d.epmTecnica);
   set(prefix+'_lig_'+lig+'_epm_lcm_ancla', d.epmLcmAncla);
@@ -1254,6 +1264,7 @@ function textoManejoLig(lig, d){
     const detalle = [d.origen, d.injerto, d.tamano].filter(Boolean).join(' · ');
     if(detalle) partes.push(detalle);
     if(d.bandas) partes.push(d.bandas);
+    if(d.internalBrace) partes.push('Internal brace: '+d.internalBrace);
     if(lig==='EPL'){
       if(d.tecnica) partes.push('Técnica: '+d.tecnica);
     }else if(lig==='EPM'){
