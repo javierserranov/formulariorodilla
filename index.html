@@ -370,6 +370,8 @@
           <option>Palma</option>
           <option>Narváez</option>
           <option>Serrano</option>
+          <option>Figueroa</option>
+          <option>Colmenares</option>
           <option>Otro</option>
         </select>
       </div>
@@ -381,6 +383,8 @@
           <option>Palma</option>
           <option>Narváez</option>
           <option>Serrano</option>
+          <option>Figueroa</option>
+          <option>Colmenares</option>
           <option>Otro</option>
         </select>
         <div id="ayudantes-extra" style="margin-top:8px;"></div>
@@ -2174,7 +2178,7 @@ function limpiarBloquesCirugia(){
 }
 document.getElementById('btn-agregar-cirugia').addEventListener('click', ()=>agregarBloqueCirugia());
 /* ---------- Ayudantes adicionales (repetibles, máx. 3 extra) ---------- */
-const NOMBRES_AYUDANTE = ['Inturias','Palma','Narváez','Serrano','Otro'];
+const NOMBRES_AYUDANTE = ['Inturias','Palma','Narváez','Serrano','Figueroa','Colmenares','Otro'];
 function contarAyudantesExtra(){ return document.querySelectorAll('.extra-ayudante-block').length; }
 function actualizarBotonAyudante(){
   document.getElementById('btn-agregar-ayudante').style.display = contarAyudantesExtra()>=3 ? 'none' : 'inline-block';
