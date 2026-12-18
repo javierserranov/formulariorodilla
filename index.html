@@ -464,6 +464,8 @@ function plantillaDx(prefix){
         <option>Inestabilidad patelofemoral</option>
         <option>Artrosis</option>
         <option>Infección</option>
+        <option>Rigidez</option>
+        <option>Material de osteosíntesis sintomático</option>
       </select>
     </div>
     <div class="dx-sub" data-cat="Lesión meniscal" style="display:none;">
@@ -685,6 +687,18 @@ function plantillaDx(prefix){
         </select>
       </div>
     </div>
+    <div class="dx-sub" data-cat="Rigidez" style="display:none;">
+      <div class="field">
+        <label>Contexto <span style="font-weight:400;">opcional</span></label>
+        <input type="text" id="${prefix}_rigidez_contexto" placeholder="Ej: post LCA, post fractura, post PTR">
+      </div>
+    </div>
+    <div class="dx-sub" data-cat="Material de osteosíntesis sintomático" style="display:none;">
+      <div class="field">
+        <label>Material <span style="font-weight:400;">opcional</span></label>
+        <input type="text" id="${prefix}_ots_material" placeholder="Ej: tornillo, placa, clavo">
+      </div>
+    </div>
     <div class="dx-sub" data-cat="Infección" style="display:none;">
       <div class="field">
         <label>Tipo de infección</label>
@@ -882,6 +896,10 @@ function leerBloqueDx(prefix){
   }else if(categoria==='Infección'){
     obj.infeccionTipo = document.getElementById(prefix+'_infeccion_tipo').value;
     obj.infeccionGermen = document.getElementById(prefix+'_infeccion_germen').value.trim();
+  }else if(categoria==='Rigidez'){
+    obj.rigidezContexto = document.getElementById(prefix+'_rigidez_contexto').value.trim();
+  }else if(categoria==='Material de osteosíntesis sintomático'){
+    obj.otsMaterial = document.getElementById(prefix+'_ots_material').value.trim();
   }
   return obj;
 }
@@ -938,6 +956,10 @@ function cargarBloqueDx(prefix, data){
   }else if(data.categoria==='Infección'){
     document.getElementById(prefix+'_infeccion_tipo').value = data.infeccionTipo || '';
     document.getElementById(prefix+'_infeccion_germen').value = data.infeccionGermen || '';
+  }else if(data.categoria==='Rigidez'){
+    document.getElementById(prefix+'_rigidez_contexto').value = data.rigidezContexto || '';
+  }else if(data.categoria==='Material de osteosíntesis sintomático'){
+    document.getElementById(prefix+'_ots_material').value = data.otsMaterial || '';
   }
 }
 function textoDx(dx){
@@ -978,6 +1000,10 @@ function textoDx(dx){
     if(dx.artrosisCompartimento) partes.push(dx.artrosisCompartimento);
   }else if(dx.categoria==='Infección'){
     partes.push([dx.infeccionTipo, dx.infeccionGermen ? 'Germen: '+dx.infeccionGermen : ''].filter(Boolean).join(' · '));
+  }else if(dx.categoria==='Rigidez'){
+    if(dx.rigidezContexto) partes.push(dx.rigidezContexto);
+  }else if(dx.categoria==='Material de osteosíntesis sintomático'){
+    if(dx.otsMaterial) partes.push(dx.otsMaterial);
   }
   return partes.filter(Boolean).join(' – ');
 }
